@@ -60,7 +60,7 @@ blinker==1.9.0
     # via streamlit
 build==1.6.1
     # via chromadb
-cachetools==5.5.2
+cachetools==8.0.5
     # via streamlit
 certifi==2026.11.20
     # via
