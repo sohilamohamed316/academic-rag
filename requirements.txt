@@ -3,7 +3,7 @@
 # locked here — see "Dependency reproducibility" in README.md before
 # assuming two installs months apart are identical.
 PyMuPDF==1.28.2
-chromadb==0.6.3
+chromadb==1.5.9
 # posthog is not imported by this project: chromadb depends on it for
 # telemetry, and newer posthog releases broke chromadb 0.6.3's telemetry
 # client.  Pinning 3.5.0 is the known-good workaround (telemetry itself is

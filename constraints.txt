@@ -72,7 +72,7 @@ charset-normalizer==3.5.3
     # via requests
 chroma-hnswlib==0.7.6
     # via chromadb
-chromadb==0.6.3
+chromadb==1.5.9
     # via -r requirements.txt
 click==8.5.1
     # via
