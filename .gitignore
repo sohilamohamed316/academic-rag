@@ -1,0 +1,26 @@
+# Secrets and local configuration — NEVER commit or share these.
+# A zip/folder copy containing .env or data/ shares your API keys,
+# uploaded PDFs and the search index with whoever receives it.
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Runtime data and local model caches (uploads + Chroma index live here)
+data/
+.cache/
+huggingface/
+*.log
+.DS_Store
+
+# Generated evaluation fixtures / reports
+eval_sample.pdf
+eval_report.json

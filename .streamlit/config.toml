@@ -1,0 +1,32 @@
+# Streamlit server/theme configuration.
+#
+# maxUploadSize is in megabytes and must stay consistent with the app's
+# MAX_PDF_SIZE_MB setting (default 100 in config.py / .env.example).  This
+# file is static, so if you change MAX_PDF_SIZE_MB in .env or Streamlit
+# Cloud secrets, change maxUploadSize here to match; otherwise Streamlit's
+# own default (200 MB) or this cap applies before the app ever sees a file.
+
+[server]
+headless = true
+# Bind all interfaces on the Codespaces forwarded port.  start.sh passes
+# the same values explicitly plus --server.enableCORS=false and
+# --server.enableXsrfProtection=false, which the Codespaces port-forwarding
+# proxy needs; keep that forwarded port private (see README).
+address = "0.0.0.0"
+port = 8501
+maxUploadSize = 100
+# XSRF protection stays on for direct/local runs; start.sh disables it
+# only for the private Codespaces proxy URL.
+enableXsrfProtection = true
+
+[browser]
+# Do not send usage statistics; uploads are students' course material.
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1F3A5F"
+backgroundColor = "#F7F4EC"
+secondaryBackgroundColor = "#F0EDE4"
+textColor = "#1E2430"
+font = "sans serif"

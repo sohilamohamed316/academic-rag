@@ -1,0 +1,13 @@
+# Weekly dependency update PRs.  Major upgrades (especially streamlit /
+# chromadb) still need a deliberate review + full heavy-stack test run;
+# Dependabot only proposes them, it does not merge anything.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

@@ -1,0 +1,66 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly heavy-stack verification (see the heavy job below).
+    - cron: "17 5 * * 1"
+
+jobs:
+  # Fast job: the unit tests mock chromadb / sentence-transformers / torch,
+  # so they only need the light dependencies.  This is the job that gates
+  # pushes and pull requests.
+  light:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.13 verified against the pinned light deps below: Pillow ships a
+        # cp313 wheel, PyMuPDF a cp310-abi3 manylinux_2_28 wheel, and the
+        # rest are pure-Python wheels; streamlit's transitive ranges allow
+        # cp313 builds.  The heavy job stays on 3.11 (torch stack).
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - name: Install light test dependencies (no torch stack)
+        run: |
+          pip install \
+            pytest==8.3.4 \
+            ruff==0.11.0 \
+            streamlit==1.42.0 \
+            PyMuPDF==1.28.2 \
+            python-dotenv==1.0.1 \
+            rank-bm25==0.2.2 \
+            pytesseract==0.3.13 \
+            Pillow==11.1.0
+      # Heavy-marked tests need real chromadb and run in the heavy job.
+      - run: python -m pytest -q tests -m "not heavy"
+      - run: ruff check .
+
+  # Heavy job: verifies the full runtime stack (chromadb,
+  # sentence-transformers, torch, ...) still installs and imports, and the
+  # suite passes with it present.  It is slow/fragile by nature, so it runs
+  # weekly and on manual dispatch instead of gating every push.
+  heavy:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-dev.txt
+      - name: Smoke-import the heavy stack
+        run: python -c "import chromadb, sentence_transformers, transformers; print('heavy imports ok')"
+      - name: Real-Chroma atomic-indexing integration test
+        run: python -m pytest -q tests -m heavy
+      - run: python -m pytest -q tests
+      - run: ruff check .

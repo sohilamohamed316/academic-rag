@@ -1,0 +1,22 @@
+# Direct runtime dependencies, pinned.  Transitive dependencies (torch,
+# numpy, tokenizers, ...) are resolved by pip at install time and are not
+# locked here — see "Dependency reproducibility" in README.md before
+# assuming two installs months apart are identical.
+PyMuPDF==1.28.2
+chromadb==0.6.3
+# posthog is not imported by this project: chromadb depends on it for
+# telemetry, and newer posthog releases broke chromadb 0.6.3's telemetry
+# client.  Pinning 3.5.0 is the known-good workaround (telemetry itself is
+# disabled in code).  Remove this pin only together with a chromadb upgrade
+# that no longer needs it.
+posthog==3.5.0
+sentence-transformers==3.4.1
+transformers==4.49.0
+rank-bm25==0.2.2
+streamlit==1.42.0
+python-dotenv==1.0.1
+# pytesseract is only a wrapper: OCR also needs the system Tesseract binary
+# (with Arabic + English language packs) installed separately — pip cannot
+# provide it.  See README.md ("OCR / Tesseract").
+pytesseract==0.3.13
+Pillow==11.1.0

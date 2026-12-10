@@ -1,0 +1,7 @@
+# Full development install (runtime stack incl. torch via
+# sentence-transformers, plus test tools).  CI's light job does NOT use
+# this file; it installs only the mock-test dependencies — see
+# .github/workflows/tests.yml.
+-r requirements.txt
+pytest==8.3.4
+ruff==0.11.0
