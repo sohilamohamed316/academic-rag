@@ -214,7 +214,7 @@ nvidia-cusparse==12.7.10.12
     # via
     #   cuda-toolkit
     #   nvidia-cusolver
-nvidia-cusparselt-cu13==0.8.1
+nvidia-cusparselt-cu13==0.10.0
     # via torch
 nvidia-nccl-cu13==2.30.7
     # via torch
